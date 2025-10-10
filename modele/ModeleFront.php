@@ -43,6 +43,7 @@ class ModeleFront extends Modele{
 	{
 		try 
 		{
+		$idCategorie = htmlspecialchars($idCategorie);
         $req = 'SELECT id, libelle FROM categorie WHERE id="'.$idCategorie.'"';
 		$res = $this->executerRequete($req);
 		$laLigne = $res->fetch(PDO::FETCH_OBJ);
@@ -66,6 +67,7 @@ class ModeleFront extends Modele{
 	{
 		try 
 		{
+		$idCategorie = htmlspecialchars($idCategorie);
 	    $req='select id, description, prix, image, idCategorie from produit where idCategorie ="'.$idCategorie.'"';
 		$res = $this->executerRequete($req);
 		$lesLignes = $res->fetchAll(PDO::FETCH_OBJ);
@@ -92,6 +94,7 @@ class ModeleFront extends Modele{
 		{
 			foreach($desIdsProduit as $unIdProduit)
 			{
+				$unIdProduit = htmlspecialchars($unIdProduit);
 				$req = 'select id, description, prix, image, idCategorie from produit where id = "'.$unIdProduit.'"';
 				$res = $this->executerRequete($req);
 				$unProduit = $res->fetch(PDO::FETCH_OBJ);
@@ -130,6 +133,7 @@ class ModeleFront extends Modele{
 	{
 		try 
 		{
+
         // on récupère le dernier id de commande
 		$req = 'select max(id) as maxi from commande';
 		$res = $this->executerRequete($req);

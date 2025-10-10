@@ -143,7 +143,7 @@ class ControleurGererPanier{
 	*/
 	function confirmerCommande()
 		{
-			$nom =$_REQUEST['nom'];$rue=$_REQUEST['rue'];$ville =$_REQUEST['ville'];$cp=$_REQUEST['cp'];$mail=$_REQUEST['mail'];
+			$nom =htmlspecialchars($_REQUEST['nom']);htmlspecialchars($rue=$_REQUEST['rue']);htmlspecialchars($ville =$_REQUEST['ville']);htmlspecialchars($cp=$_REQUEST['cp']);htmlspecialchars($mail=$_REQUEST['mail']);
 			$msgErreurs = $this->getErreursSaisieCommande($nom,$rue,$ville,$cp,$mail);
 			if (count($msgErreurs)!=0)
 			{

@@ -37,8 +37,9 @@ class Routeur{
             switch ($action)
             {
                 case null :
-                case 'voirProduits' : {$this->ctrlVoirProduits->voirCategories();break;}
+                case 'voirCategories' : {$this->ctrlVoirProduits->voirCategories();break;}
                 case 'voirProduits' : {$this->ctrlVoirProduits->voirProduits($_REQUEST['categorie']);break;}
+                case 'nosProduits' : {$this->ctrlVoirProduits->voirProduits(null);break;}
             }; break;
         case 'gererPanier' :
             switch ($action)

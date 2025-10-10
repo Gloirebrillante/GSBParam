@@ -1,3 +1,8 @@
+<?php 
+if(isset($laCategorie)){
+	echo '<p>Produits de la catégorie '. $laCategorie -> libelle.'</p>';
+}
+?>
 <div id="produits">
 <?php
 // parcours du tableau contenant les produits à afficher
