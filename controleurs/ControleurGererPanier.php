@@ -47,6 +47,7 @@ class ControleurGererPanier{
 			{
 				$desIdProduit = $this->getLesIdProduitsDuPanier();
 				$lesProduitsDuPanier = $this->modeleFront->getLesProduitsDuTableau($desIdProduit);
+				var_dump($_SESSION['produits']);
 				include("vues/v_panier.php");
 			}
 			else
@@ -84,6 +85,7 @@ class ControleurGererPanier{
 		else
 		{
 			$_SESSION['produits'][]= $idProduit; // l'indice n'est pas précisé : il sera automatiquement mis à la fin
+
 		}
 		$this->voirPanier();
 	}
@@ -168,6 +170,35 @@ class ControleurGererPanier{
 	{
 		unset($_SESSION['produits']);
 	}
+
+	/**
+	 * 
+	 *
+	 * 
+	 */
+	function supprimerUnProduit($idProduit)
+	{
+		if(in_array($idProduit,$_SESSION['produits']))
+		{
+			$id = array_search($idProduit, $_SESSION['produits']);
+			unset($_SESSION['produits'][$id]);
+		}
+		else
+		{
+			$msgErreurs[]="Ce produit n'existe pas.";
+			include("vues/v_erreurs.php");
+
+		}
+		$this->voirPanier();
+		
+		/*
+		$idProd = $_SESSION['produits'];
+		unset($_SESSION[$idProduit]);
+		array_splice($_SESSION['produits'], $_SESSION['produits'][]= $idProduit);
+		*/
+
+	}
+	
 	/**
 	 * teste si une chaîne a un format de code postal
 	 *
