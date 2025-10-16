@@ -47,7 +47,7 @@ class ControleurGererPanier{
 			{
 				$desIdProduit = $this->getLesIdProduitsDuPanier();
 				$lesProduitsDuPanier = $this->modeleFront->getLesProduitsDuTableau($desIdProduit);
-				var_dump($_SESSION['produits']);
+				//var_dump($_SESSION['produits']);
 				include("vues/v_panier.php");
 			}
 			else
@@ -182,10 +182,12 @@ class ControleurGererPanier{
 		{
 			$id = array_search($idProduit, $_SESSION['produits']);
 			unset($_SESSION['produits'][$id]);
+			$message = "Le produit a bien été supprimé";
+			include ("vues/v_message.php");
 		}
 		else
 		{
-			$msgErreurs[]="Ce produit n'existe pas.";
+			$msgErreurs[]="Une erreur s'est produite";
 			include("vues/v_erreurs.php");
 
 		}
